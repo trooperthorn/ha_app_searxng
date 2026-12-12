@@ -1,0 +1,17 @@
+# Grype configuration for the app image vulnerability scan (security.yml).
+# Only list findings that come from the upstream SearXNG image with no fixed
+# image published yet. Remove each entry as soon as the upstream sync pins an
+# image that carries the fix.
+#
+# Every entry names one CVE and one package (no blanket or package-wide
+# ignores), carries a `reason`, and has a revisit date in that reason. The
+# process is in docs/security.md. Last reviewed 2026-12-12.
+ignore:
+  # Python 3.14.8 in searxng/base:searxng (Void Linux python3). Void ships
+  # 3.14.10 since 2026-11-28, but the searxng/base weekly builds of 2026-12-04
+  # and 2026-12-11 failed, so no upstream image carries it yet.
+  - vulnerability: CVE-2026-115557
+    reason: "Python ssl compromised-certificate denylist, fixed in 3.14.10; upstream searxng/base has not rebuilt since 2026-11-27. Revisit by 2026-12-26."
+    package:
+      name: python
+      type: binary
