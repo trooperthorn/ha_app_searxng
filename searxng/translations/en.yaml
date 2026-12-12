@@ -1,0 +1,8 @@
+configuration:
+  set_base_url_for_ingress:
+    name: Set base URL for Ingress
+    description: >-
+      Sets SEARXNG_BASE_URL to this app's Ingress URL, which SearXNG needs to
+      work inside the Home Assistant sidebar. It overrides base_url in settings.yml.
+network:
+  8080/tcp: Web interface (HTTP). Off by default; Ingress does not need it.

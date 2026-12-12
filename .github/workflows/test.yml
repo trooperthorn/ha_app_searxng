@@ -1,0 +1,57 @@
+# Syntax, lint, and image smoke test; release.yml calls it so the same checks gate every release.
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Syntax and lint (Python 3.14)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Shell syntax check
+        run: sh -n searxng/rootfs/run.sh && sh -n searxng/rootfs/custom.sh
+      - name: Scripts compile
+        run: python -m py_compile scripts/*.py
+      - name: Release version is consistent
+        run: python scripts/build_release_artifacts.py --validate-only
+
+  image-smoke-test:
+    name: App image builds and serves SearXNG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the app image
+        run: docker build --tag local/app-searxng:${{ github.sha }} searxng
+      - name: Run it with a Supervisor-shaped /data (Ingress base URL off, no Supervisor to ask)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/searxng-data /tmp/searxng-config
+          echo '{"set_base_url_for_ingress": false}' > /tmp/searxng-data/options.json
+          docker run -d --name searxng-smoke -v /tmp/searxng-data:/data \
+            -v /tmp/searxng-config:/etc/searxng -p 18080:8080 local/app-searxng:${{ github.sha }}
+      - name: SearXNG answers on /healthz and the search page
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null 2>&1; then
+              curl -fsS -o /dev/null -w "search page HTTP %{http_code}\n" "http://127.0.0.1:18080/"
+              test -f /tmp/searxng-config/custom.sh || { echo "::error::custom.sh was not copied to /etc/searxng"; exit 1; }
+              test -f /tmp/searxng-config/settings.yml || { echo "::error::SearXNG did not write settings.yml"; exit 1; }
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::SearXNG did not answer within 90 seconds"
+          docker logs searxng-smoke || true
+          exit 1

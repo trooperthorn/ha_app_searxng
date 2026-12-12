@@ -1,0 +1,8 @@
+# Changelog
+
+## 2026.12.12.1
+
+- First release of this fork of DDanii's SearXNG app, which its author deprecated on 2026-11-15.
+- SearXNG searxng/searxng:2026.12.12-24d2ed53d, pinned by digest and kept current by a daily sync.
+- Host port 8080 is no longer mapped by default; the app is reached through Ingress.
+- Container label io.hass.type is "app".

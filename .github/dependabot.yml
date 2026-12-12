@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+# The searxng/searxng image is kept current by scripts/sync_upstream.py, not Dependabot:
+# its dated tags are not semver, and it publishes several a day.
