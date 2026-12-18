@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- SearXNG 2026.12.12-24d2ed53d -> 2026.12.18-f1f69fe65
+
 ## 2026.12.12.1
 
 - First release of this fork of DDanii's SearXNG app, which its author deprecated on 2026-11-15.
