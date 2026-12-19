@@ -3,11 +3,11 @@
 # (https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/searxng,
 # Apache-2.0); see NOTICE.md.
 #
-# Pinned tag: searxng/searxng:2026.12.18-f1f69fe65
-# Digest (manifest list, read from Docker Hub 2026-12-18):
-#   sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+# Pinned tag: searxng/searxng:2026.12.18-d370bd309
+# Digest (manifest list, read from Docker Hub 2026-12-19):
+#   sha256:bade17a7edf206091d44fa6230705e3710a99c72c8a050bfa6d9e9c3abbb14a5
 # scripts/sync_upstream.py moves this pin to the tag "latest" points to.
-FROM searxng/searxng:2026.12.18-f1f69fe65@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+FROM searxng/searxng:2026.12.18-d370bd309@sha256:bade17a7edf206091d44fa6230705e3710a99c72c8a050bfa6d9e9c3abbb14a5
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION
