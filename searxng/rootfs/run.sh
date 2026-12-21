@@ -12,6 +12,12 @@ SEARXNG_BASE_URL=$(wget -qO- --header="$header" \
     | sed -n 's/.*"ingress_url":"\([^"]*\)".*/\1/p') #sed by ai
 fi
 
+contact_url=$(sed -n 's/.*"contact_url": *"\([^"]*\)".*/\1/p' /data/options.json)
+
+if [ -n "$contact_url" ]; then
+export SEARXNG_CONTACT_URL="$contact_url"
+fi
+
 if [ ! -f /etc/searxng/custom.sh ]; then
     cp /custom.sh /etc/searxng/custom.sh
 fi
