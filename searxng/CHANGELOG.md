@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.21.2
 
 - New `contact_url` option. Set it to a contact address or URL to load the Wikipedia, Wikidata and OpenStreetMap engines, which SearXNG does not load without one.
 
