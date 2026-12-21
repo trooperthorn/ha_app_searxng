@@ -4,5 +4,11 @@ configuration:
     description: >-
       Sets SEARXNG_BASE_URL to this app's Ingress URL, which SearXNG needs to
       work inside the Home Assistant sidebar. It overrides base_url in settings.yml.
+  contact_url:
+    name: Contact URL
+    description: >-
+      A contact address or URL, such as mailto:you@example.com. The Wikipedia,
+      Wikidata and OpenStreetMap engines do not load without one. When set, it
+      overrides contact_url in settings.yml.
 network:
   8080/tcp: Web interface (HTTP). Off by default; Ingress does not need it.

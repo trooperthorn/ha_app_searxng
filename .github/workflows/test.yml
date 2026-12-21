@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/searxng-data /tmp/searxng-config
-          echo '{"set_base_url_for_ingress": false}' > /tmp/searxng-data/options.json
+          echo '{"set_base_url_for_ingress": false, "contact_url": "mailto:smoke@example.com"}' > /tmp/searxng-data/options.json
           docker run -d --name searxng-smoke -v /tmp/searxng-data:/data \
             -v /tmp/searxng-config:/etc/searxng -p 18080:8080 local/app-searxng:${{ github.sha }}
       - name: SearXNG answers on /healthz and the search page
@@ -48,6 +48,7 @@ jobs:
               curl -fsS -o /dev/null -w "search page HTTP %{http_code}\n" "http://127.0.0.1:18080/"
               test -f /tmp/searxng-config/custom.sh || { echo "::error::custom.sh was not copied to /etc/searxng"; exit 1; }
               test -f /tmp/searxng-config/settings.yml || { echo "::error::SearXNG did not write settings.yml"; exit 1; }
+              if docker logs searxng-smoke 2>&1 | grep -q "requires general.contact_url"; then echo "::error::the contact_url option did not reach SearXNG"; exit 1; fi
               exit 0
             fi
             sleep 3
