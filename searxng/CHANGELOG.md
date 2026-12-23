@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- SearXNG 2026.12.22-3d7dbb6a3 -> 2026.12.23-83df62b08
+
 ## 2026.12.22.1
 
 - SearXNG 2026.12.20-7338ddb46 -> 2026.12.22-3d7dbb6a3
