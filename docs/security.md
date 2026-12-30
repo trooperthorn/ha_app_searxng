@@ -1,6 +1,6 @@
 # Security checks
 
-`security.yml` runs on every push, pull request, and weekly.
+`security.yml` runs on every pull request, on every push to `main`, and weekly.
 
 ## Image scan
 
